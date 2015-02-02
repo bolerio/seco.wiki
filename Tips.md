@@ -1,4 +1,4 @@
-Some Tips for Using Seco!
+# Some Tips for Using Seco
 (randomly collected)
 
 ### Create context from a Maven project.
