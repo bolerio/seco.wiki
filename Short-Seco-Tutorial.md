@@ -1,0 +1,81 @@
+In this tutorial we will guide through your first steps with Seco. Seco is about scripting, which could be defined as efficient programming in the small. It used to be called Scriba but somebody threatened to sue us for a trademark infringement.
+
+If you prefer watching video demos, the roughly equivalent material can be found in video form at: http://www.kobrix.com/secovideos.jsp. If you absorb faster and better by skimming through a tutorial, then let's go...
+
+Installation
+Ok, that's easy. It's just a zip file (or .tgz) that you can unzip anywhere you want. Let's call it SECO_HOME Then, since it's Java, it needs to be told where the JDK is. So you have to either set JAVA_HOME globally, or you have to modify the startup scripts to set it. They are under SECO_HOME/bin: run.cmd for Windows and run.sh for Unix.
+
+When you start Seco, it will first open up a dialog box with an empty list of available workspaces to open. In Seco those are called niches so it feels more special. First order of business then is to create a new niche by clicking the New Niche button. A niche is a directory on your computer somewhere, so navigate to the parent directory where your niche should be and then type in the name of the new directory to create there. More concretely, a niche is a HyperGraphDB instance that stores your code, data, configuration, everything.
+
+Done? Ok, double-click on the new niche that appears in the list now and we ready to examine the meat of the program.
+
+What Are Notebooks?
+There is this commercial piece of software for doing mathematics, created back in the 80s and slowly but surely growing and acquiring popularity until today it's reached a point where it claims to "compute" the world's knowledge, in its entire totality. It's called Mathematica and besides a nice term-rewrite language for symbolic processing, typesetting and rich library of algorithms for doing maths, it has this GUI interface for interacting with an interpreted language in the form of a structured document. The structure amounts to having basic cells of several different types (input, output, text, ...) and being able to group them arbitrarily deep.
+
+This turns out to be a rather neat way when you are developing scripts. The cell being the basic unit of the notebook, it allows you to operate on logical chunks of your code, like move them around, evaluate them in bulk or lock them as read-only for example. Grouping cells or grouping groups is just an extension of that concept and it also helps in managing the visual space because you can collapse and expand them depending on what you want to see.
+
+The cell types are essentially three: input, output and documentation cells. Seco actually doesn't distinguish those types much, what matters is the content of the cell. If it's a script, you can evaluate it. If it's HTML, it will do its best using Java Swing to show the HTML nicely. If it's a Swing component, it will actually embed it as an interactive component inside the notebook.
+
+So you have this rich document that's kind of like a program, kind of like a document, kind of like a REPL (read-eval-print loop) with a history.
+The notebook itself is just a cell group with a name. It gets stored in the niche database and you can look for it by name. You can also export it as an XML file and email it to your friends and co-workers. Or you can publish it as a blog entry for other programmers to read. So that's pretty much what notebooks are in essence. There is one sample notebook that comes with the Seco distribution, under SECO_HOME/examples there is SecoWelcome?.nb. You can select the File->Import menu and import that notebook. You can read there some of same stuff I just told you, and some more, and you can evaluate a bunch of code cells see it works.
+
+Writing Code
+Say you have your notebook opened (if you don't, just do File-New to open one). You can just start writing code in there. A new input cell is automatically created and it is assumed that the language is the notebook default language. Initially that's going to be BeanShell, but you can change that. So to start with type some arithmetic expression (e.g. 42/7) and press the Shift-Enter keystroke combination - this will evaluate your input cell and create an output righ beneath with the value 6.
+
+An input cell contains script code of arbitrary length and complexity. Anything from a simple literal value, to a single function, to a complete program.
+Once the cell is evaluated and declared names in whatever scripting language you are using become part of the runtime context and remain so as long as Seco is running (or you overwrite them). Speaking of scripting language, you can change from the BeanShell? default to something else with simple keystroke: Ctrl-Space will popup a menu with the list of available languages to interpret your input. But that's just for that input cell, so you can have different cells using different languages, but all sharing the same global context (that's JSR 223 scripting). Another way to change the language is through the cell context menu.
+
+That blue bracket-looking thingy on the right hand side of the notebook is the cell visual handle. The visual handles for a group or a collapsed cell are slightly different. Click on it to "grab the cell" and move it around. Right-click to get a context-menu.
+You can change the default language for the whole notebook through a cell context menu. And you can to other from that context menu such a grouping/ungrouping a bunch of cells (or cells groups) together. You can mark cell as an init cell or you can mark a whole cell group as an init group. What does init mean?
+
+An init (initialization) cell or a group is evaluated upon opening the notebook. Notebooks, even minimized ones, are opened upon Seco startup.
+So this means if you have startup code, say a library of functions that you need, or an external script file that you need to load, or some cells that create Swing components that you need for daily work, you put them in an init group and you don't have to manually re-evaluate every time you start Seco.
+
+Note that when you evaluate an input cell for the first time, the create output cell is forever linked to its input. Therefore, if you move it somewhere else, say somewhere on the canvas, or in another notebook, it will always be updated when you re-evaluate that same input cell. So a quick way to build some UI that you need to do some work, or to share with others, is to construct it piecemeal by evaluating cells, adjusting, looking at results etc. And once you are done, move the important output cells to the canvas where they will appear as standalone components. Then mark all the code that creates and initializes those components as an init group and you are good to go.
+
+UI Tips
+The Seco user interface has the conventional menu, but the way it allows you to organize your work is a bit experimental. The main canvas is conceptually an infinite, zoomable 2D space. You can move through that space in any direction and you can zoom in and out at pretty much arbitrary depth. The space contains components such as notebooks, containers or any Swing component that your code has created and that you've dragged onto the space. You can zoom in and out in the top canvas, or any container, by right-clicking the mouse and dragging left or right. Speaking of containers...
+
+Containers are nested spaces where you can place the same types of things that you can place in the top view, namely notebooks, other containers, and everything else.
+They are useful for creating working areas, analogous to your top-level working area, but that you can minimize away as a whole. You can also zoom in/out the inside of a container, just like the top view. To create a new container, select the Window->Add->Container menu. The same menu also lets you create a Tabbed Pane. The panes in a tabbed pane are, you guessed it, notebooks, containers, any kind of cell pretty much.
+
+Anything on the canvas can have a visible box around it with a title bar. As in any windowing system, the title bar has a maximize and a minimize button (identified by + and the - signs). In addition, there is a 3d icon, the Move Button, a square at 45 degrees with a circle inside, that can be used to grab the thing and drag it in and out of containers. To switch the title bar on or off or to change the title as well as other such operations on a cell on the canvas, you can use the context menu:
+
+To access the context menu of an object on the canvas, right-click on it while holding the Alt key down.
+The Alt key is actually very important. When you left-click on something, like a notebook or a container, you get to see a resizable border. Also, that's the way to bring a notebook into focus. You may be surprised that just clicking inside a notebook doesn't bring it on top of the z-order like windowing systems usually do. You need to be holding Alt for that. That's how it is in Seco.
+To move an object within the same container, left-click on it while holding the Alt key down, then drag it around.
+Note that this sort of moving is different from the one you do with the Move Button. Alt plus drag keeps you in the same container. The move button is to put something inside another container or get it out of there.
+Another important use of the Alt is the ability to work with the cell visual handle, the blue brackets on the right-hand side in a notebook, with they keyboard. For example, to delete cell, you have to select them by clicking on the blue brackets and then pressing the delete key. But instead of clicking you can also select by pressing the Alt+right arrow combination. This moves the focus from the notebook code area to the cell visual handles. After that you can move up and down the brackets with the arrow keys, do multiselects using Shift and Ctrl etc. When you are a done, go back to the code with Alt+left arrow.
+
+So what makes the menu bar special in this sort of unconventional UI. Nothing really. In fact, the menu bar and tool bar are also components that can be dragged away from their current location. Conversely, other components can be pinned at a particular location so that get unaffected by zooming or movement. This pin/unpin functions are available from the context menu. At the time of this writing, this doesn't work very well though. Sorry. Come and help and fix it!
+
+Finally, to close this section, an obvious but important tip:
+
+To change the look&feel of a notebook, use the Format->Visual Properties menu - change fonts, colors and background for various types of cells.
+Some other things you can do if you explore those menus: change syntax formatting and coloring for your scripts, keyboard shortcuts, code templates.
+
+The Runtime Scripting Environment
+Now, here is an interesting part. Since a big goal of Seco is to be extensible and open, almost everything is exposed and available for your scripts to examine and modify. Let's start with classpaths. Seco has this notion of runtime context which kind of similar to how server-side technologies (e.g. Java Servlets) separate applications with different classpaths and some top-level global objects.
+
+A runtime context in Seco encapsulates a set class dependencies and a map of global variables accessible to all scripts attached to that context.
+It's up to you how many contexts you defined for a given niche (a.k.a. workspace). You do that from the Runtime menu. There is always a default top context pre-configured. More often than note, you'd just add jars and directories to this context's classpath and won't need any other contexts. But if you have several projects you are working on at the same time, multiple contexts come in handy.
+
+I mentioned global variables. The Java scripting standard, JSR 223, makes it possible for different scripting engine to cohabit and share the same set of global variables. That's exactly what happens in Seco. You have a set of globals and this is the main way you can share information between scripting engines. To see them, use the Tools->RuntimeContext? Inspector menu. You can kind of get a clean slate and get rid of all the globals in one short with Tools->Clean Engine Context menu. But that won't re-initialize static variables in the classes. To really start clean with a given context without restarting the whole of Seco, you need to do something else.
+
+To reload all classes in a given context and start afresh with a new set of global variables, reboot the context: from the Runtime->Manage Contexts dialog or by executing thisContext.reboot() in a notebook.
+Now, the thisContext variable is clearly not something you've created yourself. There are a few globals like prepopulated by Seco. Other such variable is the niche for the HyperGraphDB instance where everything is stored, desktop for the top-level Java Swing JFrame, notebook for the current notebook (a CellGroup instance) and maybe others :)
+
+If you've used the context menu of a notebook so far to change the default language, you probably noticed an option for runtime context. That's what it's about - you can set the runtime context of a notebook, but not individual cells within it.
+
+More on Notebooks
+Notebooks inside Seco are simply cell groups that have a name. They are persisted automatically, all the time. You don't have to save them. However, you can save them as files on the file systems, for example for backup to share with colleagues. This is done by exportings (menu Notebook->Export). The format is an XML-based format, and the extension usually .nb, though it doesn't matter. Conversely, you don't actually "open" a notebook file, but rather you import a notebook into a Seco niche. The Notebook->Open menu is not going to open a file dialog box, but rather show you a list of notebooks in the backing database that are not currently open in the canvas. By the way, since we've explained initialization cells, it is important to remember that:
+
+All initialization cells and cell groups from all currently open notebooks will be evaluated upon Seco startup.
+The notebooks that are in your niche, but not currently open won't be evaluated. And it's actually hard to delete a notebook - when you select a notebook Alt+left-click and then press the DEL key to delete it, it just deletes from the canvas. But you can still re-open it from the open menu.
+
+Connecting With Others
+While export/importing notebooks is a perfectly okay method for sharing scripts with others, there is much better, more dynamic way. You can connect with other Seco users in a peer-to-peer network. This works with the standard XMPP protocol (e.g. Google's GTalk uses that), so you need to know a server to connect too and your user on that server has to have a roster. Alternatively, you can be part of one or chat room.
+
+In Seco, go to the Network->Connection menu to configure one or more connections with other peers. You can be connected to a public server with one connection and a private/corporate server with another for example. One server you can use if the Kobrix public server: just put kobrix.com as the hostname and the port 5222 as the port. Then you can put in your username and password and check the auto-register checkbox. There is public chat room there called "Seco" that you can get into.
+
+When you connect to a server you can open a chat room or open a chat with another user directly. If you open a room, then you can still open a private chat with a user from there. The point is that when you are privately chatting with somebody else, there you can send them cells from your workspace simpy by dragging and dropping them in the chat window. It's a bit like transferring files, except you transfer a cell, or a cell group and they get it on the other as is. Of course, first they have to accept to receive code from you. And once they do, whether that code runs or not will depend on whether they want to execute it and whether your runtime contexts overlap enough so that all class dependencies are available. But with a co-worker working on the same project, with the same classpath, this should useful. You can be writing some unit tests, or trying to show how some API works, or how some code can be implemented, and you co-worker can see it right away.
