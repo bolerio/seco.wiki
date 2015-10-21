@@ -9,7 +9,7 @@ Seco is a Java program that you start via a shell script called run.sh (or run.c
 The following command line option are available:
 
 * **--nicheLocation** the directory where Seco's backing HyperGraphDB instance stores its data. This is normally somewhere in your home directory, the default being `~/.secoDefaultNiche`. The term "niche" refers to a workspace in Seco lingo.
-* **--showNicheDialog** opens up a dialog box that lets you select administer a list of niches (e.g. workspaces) and select with which one to start the system with.
+* **--showNicheDialog** opens up a dialog box that lets you select administer a list of niches (e.g. workspaces) and select with which one to start the system with. The default is `false`.
 * **--simpleUI** `true` or `false`, specifies whether to use the full-blown zoomable GUI (with uglier fonts at the moment) or the simplified interface consisting of tabbed notebooks. The default is `true`. 
 
 Note that currently there is a limitation: when you start a niche in a given UI mode (simple or full), you have to stick to that mode henceforth.  
