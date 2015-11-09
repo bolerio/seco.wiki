@@ -10,4 +10,4 @@ The current Seco release is 0.6. It has the following changes:
 ## After Downloading...
 
 * [[Installing and Starting Seco]]
-* [[Seco Tutorial]]
+* [[Short Seco Tutorial]]
