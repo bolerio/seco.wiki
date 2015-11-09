@@ -1,28 +1,25 @@
 In this tutorial we will guide through your first steps with Seco. Seco is about scripting, which could be defined as efficient programming in the small. It used to be called Scriba but somebody threatened to sue us for a trademark infringement.
 
-If you prefer watching video demos, the roughly equivalent material can be found in video form at: http://www.kobrix.com/secovideos.jsp. If you absorb faster and better by skimming through a tutorial, then let's go...
+If you prefer watching video demos, the roughly equivalent material can be found in video form at: http://www.kobrix.com/secovideos.jsp. They are a bit old and the first one points to the now defunct Google Code for the tarball, but surely that won't confuse you too much. And if you absorb faster and better by skimming through a tutorial, then let's go...
 
-Installation
-Ok, that's easy. It's just a zip file (or .tgz) that you can unzip anywhere you want. Let's call it SECO_HOME Then, since it's Java, it needs to be told where the JDK is. So you have to either set JAVA_HOME globally, or you have to modify the startup scripts to set it. They are under SECO_HOME/bin: run.cmd for Windows and run.sh for Unix.
+**First, make sure you have installed and can start Seco: [[Installing and Starting Seco]]**
 
-When you start Seco, it will first open up a dialog box with an empty list of available workspaces to open. In Seco those are called niches so it feels more special. First order of business then is to create a new niche by clicking the New Niche button. A niche is a directory on your computer somewhere, so navigate to the parent directory where your niche should be and then type in the name of the new directory to create there. More concretely, a niche is a HyperGraphDB instance that stores your code, data, configuration, everything.
+## What Are Notebooks?
 
-Done? Ok, double-click on the new niche that appears in the list now and we ready to examine the meat of the program.
-
-What Are Notebooks?
 There is this commercial piece of software for doing mathematics, created back in the 80s and slowly but surely growing and acquiring popularity until today it's reached a point where it claims to "compute" the world's knowledge, in its entire totality. It's called Mathematica and besides a nice term-rewrite language for symbolic processing, typesetting and rich library of algorithms for doing maths, it has this GUI interface for interacting with an interpreted language in the form of a structured document. The structure amounts to having basic cells of several different types (input, output, text, ...) and being able to group them arbitrarily deep.
 
 This turns out to be a rather neat way when you are developing scripts. The cell being the basic unit of the notebook, it allows you to operate on logical chunks of your code, like move them around, evaluate them in bulk or lock them as read-only for example. Grouping cells or grouping groups is just an extension of that concept and it also helps in managing the visual space because you can collapse and expand them depending on what you want to see.
 
 The cell types are essentially three: input, output and documentation cells. Seco actually doesn't distinguish those types much, what matters is the content of the cell. If it's a script, you can evaluate it. If it's HTML, it will do its best using Java Swing to show the HTML nicely. If it's a Swing component, it will actually embed it as an interactive component inside the notebook.
 
-So you have this rich document that's kind of like a program, kind of like a document, kind of like a REPL (read-eval-print loop) with a history.
-The notebook itself is just a cell group with a name. It gets stored in the niche database and you can look for it by name. You can also export it as an XML file and email it to your friends and co-workers. Or you can publish it as a blog entry for other programmers to read. So that's pretty much what notebooks are in essence. There is one sample notebook that comes with the Seco distribution, under SECO_HOME/examples there is SecoWelcome?.nb. You can select the File->Import menu and import that notebook. You can read there some of same stuff I just told you, and some more, and you can evaluate a bunch of code cells see it works.
+So you have this rich document that's kind of like a program, kind of like a document, kind of like a REPL (read-eval-print loop) with a history. The notebook itself is just a cell group with a name. It gets stored in the niche database and you can look for it by name. You can also export it as an XML file and email it to your friends and co-workers. Or you can publish it as a blog entry for other programmers to read. So that's pretty much what notebooks are in essence. There is one sample notebook that comes with the Seco distribution, under SECO_HOME/examples there is SecoWelcome.nb. You can select the File->Import menu and import that notebook. You can read there some of same stuff I just told you, and some more, and you can evaluate a bunch of code cells see it works.
 
-Writing Code
-Say you have your notebook opened (if you don't, just do File-New to open one). You can just start writing code in there. A new input cell is automatically created and it is assumed that the language is the notebook default language. Initially that's going to be BeanShell, but you can change that. So to start with type some arithmetic expression (e.g. 42/7) and press the Shift-Enter keystroke combination - this will evaluate your input cell and create an output righ beneath with the value 6.
+## Writing Code
+
+Say you have your notebook opened (if you don't, just do File-New to open one). You can just start writing code in there. A new input cell is automatically created and it is assumed that the language is the notebook default language. Initially that's going to be `BeanShell`, but you can change that. So to start with type some arithmetic expression (e.g. 42/7) and press the Shift-Enter keystroke combination - this will evaluate your input cell and create an output right beneath with the value 6.
 
 An input cell contains script code of arbitrary length and complexity. Anything from a simple literal value, to a single function, to a complete program.
+
 Once the cell is evaluated and declared names in whatever scripting language you are using become part of the runtime context and remain so as long as Seco is running (or you overwrite them). Speaking of scripting language, you can change from the BeanShell? default to something else with simple keystroke: Ctrl-Space will popup a menu with the list of available languages to interpret your input. But that's just for that input cell, so you can have different cells using different languages, but all sharing the same global context (that's JSR 223 scripting). Another way to change the language is through the cell context menu.
 
 That blue bracket-looking thingy on the right hand side of the notebook is the cell visual handle. The visual handles for a group or a collapsed cell are slightly different. Click on it to "grab the cell" and move it around. Right-click to get a context-menu.
