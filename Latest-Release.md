@@ -8,6 +8,10 @@ The current Seco release is 0.6. It has the following changes:
 
 ## Downloads
 
+Downloads for the latest release are available at:
+
+https://github.com/bolerio/seco/releases
+
 ## After Downloading...
 
 * [[Installing and Starting Seco]]
