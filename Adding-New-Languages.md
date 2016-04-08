@@ -30,14 +30,14 @@ The following sections provide more detail about the relevant APIs to use when a
 
 1. Language interpreters are added by first implementing the `javax.script.ScriptEngineFactory` interface. Most JVM languages already come with such an implementation. If not, take a look at beanshell implementation that's part of Seco's source code.
 1. Add an atom of type `seco.rtenv.SEDescriptor` in the niche. All atoms of this type are automatically loaded and associated with the runtime context. Here's an example:
-
+```
     SEDescriptor desc = new SEDescriptor();
     desc.setLanguage("prolog");
     desc.setPackageNames(new String [] { "alice.tuprolog", "alice.tuprolog.lib", "alice.tuprolog.hgdb",       
                                     "alice.tuprolog.clausestore"});
     desc.setFactoryClassName("alice.tuprologx.TuScriptEngineFactory");
     niche.add(desc); // if you are within a notebook or seco.ThisNiche.graph.add(desc) in Java
-
+```
 The name of the language here is _prolog_ and this is what will appear in context menus when selecting a language for a notebook or a particular cell or cell group. The _packageNames_ property lists core package names of the language interpreter - the need for this will be explained below. Finally, the _factoryClassName_ is the implementation of the `javax.script.ScriptEngineFactory` that usually comes with the language implementation distribution.
 
 ### The packageNames Property
